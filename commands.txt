@@ -1,0 +1,36 @@
+
+# 1. Start Minikube with Docker driver
+minikube start --driver=docker
+
+# 2. Verify Minikube node is running
+kubectl get nodes
+
+# 3. Create deployment for NGINX
+kubectl apply -f nginx-deployment.yaml.txt
+
+# 4. Check pods status
+kubectl get pods
+
+# 5. Expose deployment as a service (NodePort)
+kubectl apply -f nginx-service.yaml.txt
+
+# 6. Verify service
+kubectl get services
+
+# 7. Access service via Minikube
+minikube service nginx-service
+
+# 8. Scale deployment to 3 replicas
+kubectl scale deployment nginx-deployment --replicas=3
+
+# 9. Verify pods after scaling
+kubectl get pods
+
+# 10. Describe pod to check details/logs
+kubectl describe pod <pod-name>
+
+# 11. Check logs of a pod
+kubectl logs <pod-name>
+
+# 12. Stop Minikube after task completion
+minikube stop
